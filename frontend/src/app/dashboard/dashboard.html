@@ -1,3 +1,4 @@
+```html
 <div class="db-screen">
 
   <nav class="db-navbar">
@@ -117,7 +118,8 @@
             <th>Rol</th>
             <th>Estado</th>
             <th>Tiempo restante</th>
-            <th>Gestión</th> </tr>
+            <th>Gestión</th>
+          </tr>
         </thead>
         <tbody>
           <tr *ngFor="let u of usuariosRegistrados">
@@ -154,7 +156,8 @@
                   <line x1="10" y1="15" x2="10" y2="9"/>
                   <line x1="14" y1="15" x2="14" y2="9"/>
                 </svg>
-                Suspender </button>
+                Suspender
+              </button>
               <button
                 *ngIf="u.estado === 'Suspendido'"
                 class="db-btn-success-sm"
@@ -166,7 +169,8 @@
                   <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/>
                   <path d="m9 12 2 2 4-4"/>
                 </svg>
-                Reactivar </button>
+                Reactivar
+              </button>
             </td>
           </tr>
         </tbody>
@@ -223,6 +227,7 @@
             <th>Modalidad</th><th>Visita Dom.</th><th>Problemática</th>
             <th>Reinserción</th><th>Observaciones</th>
             <th *ngIf="puedeGestionarUsuarios">Gestión</th>
+            <th>Control de procesos</th>
           </tr>
         </thead>
         <tbody>
@@ -252,6 +257,14 @@
             <td *ngIf="puedeGestionarUsuarios">
               <button class="db-btn-danger-sm" (click)="eliminarPersona(p.id)" type="button">
                 Eliminar
+              </button>
+            </td>
+            <td>
+              <button
+                class="db-btn-sm db-btn-sm--outline"
+                (click)="abrirControlProcesos(p)"
+                type="button">
+                Ver seguimiento
               </button>
             </td>
           </tr>
@@ -296,9 +309,9 @@
       </div>
       <div class="db-grid db-grid--7">
         <div class="db-field">
-  <label for="numero">Nº <span class="db-auto-badge">AUTO</span></label>
-  <input id="numero" type="number" formControlName="numero" placeholder="Auto" class="db-calc" readonly/>
-</div>
+          <label for="numero">Nº <span class="db-auto-badge">AUTO</span></label>
+          <input id="numero" type="number" formControlName="numero" placeholder="Auto" class="db-calc" readonly/>
+        </div>
         <div class="db-field">
           <label for="nombres">Nombres <span class="req">*</span></label>
           <input id="nombres" type="text" formControlName="nombres"
@@ -318,9 +331,9 @@
           </div>
         </div>
         <div class="db-field">
-  <label for="codigo">Código <span class="db-auto-badge">AUTO</span></label>
-  <input id="codigo" type="text" formControlName="codigo" placeholder="Auto" class="db-calc" readonly/>
-</div>
+          <label for="codigo">Código <span class="db-auto-badge">AUTO</span></label>
+          <input id="codigo" type="text" formControlName="codigo" placeholder="Auto" class="db-calc" readonly/>
+        </div>
         <div class="db-field">
           <label for="sexo">Sexo</label>
           <select id="sexo" formControlName="sexo">
@@ -502,7 +515,8 @@
         </svg>
       </div>
       <div>
-        <h3 class="db-modal-title">Suspender Usuario</h3> <p class="db-modal-subtitle">
+        <h3 class="db-modal-title">Suspender Usuario</h3>
+        <p class="db-modal-subtitle">
           {{ usuarioSeleccionado?.nombreCompleto || usuarioSeleccionado?.email }}
         </p>
       </div>
@@ -552,3 +566,4 @@
     </div>
   </div>
 </div>
+```

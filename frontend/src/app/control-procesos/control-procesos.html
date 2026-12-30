@@ -1,0 +1,126 @@
+
+<div class="control-container">
+  <header class="control-header">
+    <div>
+      <span class="subtitulo">GESTIÓN DE BENEFICIARIOS</span>
+      <h1>Control de procesos</h1>
+      <p>Seguimiento de documentos y cumplimiento de plazos.</p>
+    </div>
+
+    <button class="btn-volver" type="button" (click)="volver()">
+      ← Volver al dashboard
+    </button>
+  </header>
+
+  <div *ngIf="cargando" class="estado-carga">
+    Cargando información del beneficiario...
+  </div>
+
+  <div *ngIf="error" class="mensaje error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="mensaje" class="mensaje exito">
+    {{ mensaje }}
+  </div>
+
+  <section *ngIf="!cargando && persona" class="persona-card">
+    <div>
+      <span class="dato-label">BENEFICIARIO</span>
+      <h2>{{ persona.nombres }} {{ persona.apellidos }}</h2>
+    </div>
+
+    <div>
+      <span class="dato-label">CÉDULA</span>
+      <strong>{{ persona.cedula || 'No registrada' }}</strong>
+    </div>
+
+    <div>
+      <span class="dato-label">FECHA DE INGRESO</span>
+      <strong>{{ formatoFecha(persona.fecha_ingreso) }}</strong>
+    </div>
+  </section>
+
+  <section *ngIf="!cargando && etapas.length" class="etapas">
+    <details
+      class="etapa"
+      *ngFor="let etapa of etapas; let i = index"
+      [open]="i === 0"
+    >
+      <summary>
+        <span class="etapa-numero">{{ i + 1 }}</span>
+        <span class="etapa-nombre">{{ etapa.nombre }}</span>
+        <span class="etapa-total">
+          {{ etapa.documentos.length }} documentos
+        </span>
+      </summary>
+
+      <div class="documentos">
+        <div class="documento" *ngFor="let documento of etapa.documentos">
+          <div class="documento-info">
+            <h3>{{ documento.documento }}</h3>
+
+            <span
+              class="estado"
+              [class.entregado]="documento.entregado"
+              [class.faltante]="!documento.entregado"
+            >
+              {{ documento.entregado ? 'Entregado' : 'Faltante' }}
+            </span>
+
+            <p *ngIf="documento.entregado" class="detalle-fecha">
+              Entregado el {{ formatoFecha(documento.fechaEntrega) }}
+              <span *ngIf="documento.usuarioEntrega">
+                por {{ documento.usuarioEntrega }}
+              </span>
+            </p>
+
+            <p
+              *ngIf="!documento.entregado && diasRetraso(documento) > 0"
+              class="alerta-vencimiento"
+            >
+              ¡Plazo vencido! Tiene {{ diasRetraso(documento) }}
+              días de retraso.
+            </p>
+
+            <p
+              *ngIf="!documento.entregado && fechaLimite(documento) && diasRetraso(documento) === 0"
+              class="detalle-fecha"
+            >
+              Fecha límite: {{ formatoFecha(fechaLimite(documento)) }}
+            </p>
+          </div>
+
+          <div class="documento-acciones">
+            <label>
+              Plazo (días)
+              <input
+                type="number"
+                min="0"
+                step="1"
+                [(ngModel)]="documento.plazoDias"
+                (change)="actualizarDocumento(documento)"
+                placeholder="Sin plazo"
+              />
+            </label>
+
+            <button
+              type="button"
+              class="btn-estado"
+              [class.btn-marcar-entregado]="!documento.entregado"
+              [class.btn-marcar-faltante]="documento.entregado"
+              [disabled]="guardando"
+              (click)="documento.entregado = !documento.entregado; actualizarDocumento(documento)"
+            >
+              {{ documento.entregado ? 'Marcar faltante' : 'Marcar entregado' }}
+            </button>
+          </div>
+        </div>
+
+        <p *ngIf="!etapa.documentos.length" class="sin-documentos">
+          No hay documentos registrados en esta etapa.
+        </p>
+      </div>
+    </details>
+  </section>
+</div>

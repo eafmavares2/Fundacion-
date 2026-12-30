@@ -1,0 +1,290 @@
+
+:host {
+  display: block;
+  min-height: 100%;
+  background: #f4f6f8;
+}
+
+.control-container {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  color: #243247;
+}
+
+.control-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.subtitulo,
+.dato-label {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.control-header h1 {
+  margin: 7px 0;
+  font-size: 30px;
+  color: #173b2a;
+}
+
+.control-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.btn-volver {
+  border: 1px solid #d5ded8;
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: white;
+  color: #24563b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.persona-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 20px;
+  padding: 22px;
+  margin-bottom: 25px;
+  background: white;
+  border: 1px solid #e1e8e3;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #173b2a0a;
+}
+
+.persona-card h2 {
+  margin: 7px 0 0;
+  color: #173b2a;
+  font-size: 21px;
+}
+
+.persona-card strong {
+  display: block;
+  margin-top: 9px;
+}
+
+.etapas {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.etapa {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #dfe7e1;
+  border-radius: 12px;
+}
+
+.etapa summary {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.etapa summary::-webkit-details-marker {
+  display: none;
+}
+
+.etapa summary::after {
+  content: '+';
+  margin-left: auto;
+  color: #39734e;
+  font-size: 23px;
+}
+
+.etapa[open] summary::after {
+  content: '−';
+}
+
+.etapa-numero {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e8f2eb;
+  color: #245d3b;
+  font-weight: 700;
+}
+
+.etapa-nombre {
+  color: #234a33;
+  font-weight: 700;
+}
+
+.etapa-total {
+  margin-left: auto;
+  color: #718096;
+  font-size: 12px;
+}
+
+.documentos {
+  padding: 0 18px 15px;
+}
+
+.documento {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 17px 4px;
+  border-top: 1px solid #edf0ee;
+}
+
+.documento-info {
+  flex: 1;
+}
+
+.documento-info h3 {
+  margin: 0 0 9px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.estado {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.estado.entregado {
+  background: #e5f5e9;
+  color: #23713b;
+}
+
+.estado.faltante {
+  background: #fff1e8;
+  color: #b45309;
+}
+
+.detalle-fecha {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.alerta-vencimiento {
+  margin: 9px 0 0;
+  color: #b42318;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.documento-acciones {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+.documento-acciones label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.documento-acciones input {
+  width: 100px;
+  padding: 9px;
+  border: 1px solid #d6dfd9;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.btn-estado {
+  padding: 10px 13px;
+  border: 0;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-estado:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-marcar-entregado {
+  background: #24623d;
+  color: white;
+}
+
+.btn-marcar-faltante {
+  background: #fff0ed;
+  color: #b42318;
+}
+
+.mensaje {
+  padding: 12px 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.mensaje.error {
+  background: #feeceb;
+  color: #b42318;
+}
+
+.mensaje.exito {
+  background: #e7f5eb;
+  color: #23713b;
+}
+
+.estado-carga,
+.sin-documentos {
+  padding: 20px;
+  color: #64748b;
+  text-align: center;
+}
+
+@media (max-width: 750px) {
+  .control-container {
+    padding: 20px 12px;
+  }
+
+  .control-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .persona-card {
+    grid-template-columns: 1fr;
+  }
+
+  .documento {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .documento-acciones {
+    align-items: end;
+    flex-wrap: wrap;
+  }
+
+  .etapa summary {
+    flex-wrap: wrap;
+  }
+
+  .etapa-total {
+    margin-left: 0;
+  }
+}
